@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katia Micello — Data Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fafaf8;
+  --bg2: #f2f1ed;
+  --border: #e0ddd6;
+  --text: #1a1917;
+  --text2: #5a5854;
+  --text3: #9a9793;
+  --red: #8b2500;
+  --blue: #1a3a52;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --serif: 'Lora', serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 54px;
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--red);
+  letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* WRAPPER */
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 3rem; }
+
+/* HERO */
+.hero {
+  padding: 7rem 3rem 6rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  max-width: 620px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.55rem 1.25rem;
+  border-radius: 3px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn-dark { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+.btn-dark:hover { background: var(--red); border-color: var(--red); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text2); }
+
+/* NUMBERS ROW */
+.numbers {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.number-cell {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  border-right: 1px solid var(--border);
+}
+.number-cell:last-child { border-right: none; }
+.number-val {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.number-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* DIVIDER */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* SECTION */
+section { padding: 5rem 0; }
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 2.5rem;
+}
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  border: 1px solid var(--border);
+  gap: 0;
+}
+.skill-cell {
+  padding: 1.25rem 1.1rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.skill-cell:hover { background: var(--bg2); }
+.skill-icon { font-size: 18px; margin-bottom: 6px; display: block; }
+.skill-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.skill-level { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.04em; }
+.bar { height: 2px; background: var(--border); margin-top: 8px; border-radius: 1px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--red); border-radius: 1px; }
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  border: 1px solid var(--border);
+  border-top: none;
+  gap: 0;
+}
+.lang-cell {
+  padding: 1.1rem;
+  border-right: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.lang-cell:hover { background: var(--bg2); }
+.lang-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.lang-level { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.04em; }
+
+/* LANG HEADER */
+.lang-header {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--bg2);
+}
+
+/* PROJECTS */
+.projects-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+.project-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.project-row:last-child { border-bottom: none; }
+.project-row:hover { background: var(--bg2); }
+.proj-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  padding-top: 2px;
+}
+.proj-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.proj-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.3;
+}
+.proj-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--bg2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.tag.red { background: rgba(139,37,0,0.08); color: var(--red); border-color: rgba(139,37,0,0.2); }
+.proj-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  min-width: 90px;
+  padding-top: 2px;
+}
+.proj-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--red);
+  text-decoration: none;
+  border: 1px solid rgba(139,37,0,0.3);
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: all 0.12s;
+}
+.proj-link:hover { background: var(--red); color: white; border-color: var(--red); }
+.proj-link.blue { color: var(--blue); border-color: rgba(26,58,82,0.3); }
+.proj-link.blue:hover { background: var(--blue); color: white; border-color: var(--blue); }
+
+/* ABOUT */
+.about-text p {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.85;
+  margin-bottom: 1.1rem;
+  max-width: 580px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+
+/* CONTACT */
+.contact-grid {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+}
+.contact-cell {
+  flex: 1;
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+}
+.contact-cell:last-child { border-right: none; }
+.contact-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 0.5rem;
+}
+.contact-val {
+  font-size: 14px;
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+}
+.contact-val:hover { color: var(--red); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 3rem;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer p { font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 0.04em; }
+
+@media (max-width: 640px) {
+  nav { padding: 0 1.25rem; }
+  .wrap { padding: 0 1.25rem; }
+  .hero { padding: 4rem 1.25rem 3rem; }
+  section { padding: 3.5rem 0; }
+  .numbers { flex-direction: column; }
+  .number-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .project-row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .proj-links { flex-direction: row; align-items: flex-start; }
+  .contact-grid { flex-direction: column; }
+  .contact-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  footer { padding: 1.5rem 1.25rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Katia Micello</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="eyebrow">Junior Data Analyst · Berlin</p>
+  <h1>Turning raw data into <em>visible and understandable paths</em></h1>
+  <p class="hero-sub">I work with Excel, SQL, Python, and Tableau to find patterns, build dashboards, and write reports that help teams act on what the data suggest.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-dark">View Projects</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="numbers">
+    <div class="number-cell">
+      <div class="number-val">6+</div>
+      <div class="number-label">Projects</div>
+    </div>
+    <div class="number-cell">
+      <div class="number-val">7</div>
+      <div class="number-label">Tools</div>
+    </div>
+    <div class="number-cell">
+      <div class="number-val">&lt;1yr</div>
+      <div class="number-label">Experience</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><hr style="margin-top:5rem;"></div>
+
+<div class="wrap">
+  <section id="skills">
+    <p class="section-label">01</p>
+    <h2 class="section-title">Skills &amp; tools</h2>
+
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name">Python / Pandas</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">🗄️</span>
+        <div class="skill-name">SQL</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">📊</span>
+        <div class="skill-name">Power BI / Tableau</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">📗</span>
+        <div class="skill-name">Excel</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:65%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-name">Machine Learning</div>
+        <div class="skill-level">Exploring</div>
+        <div class="bar"><div class="bar-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">📐</span>
+        <div class="skill-name">Statistics</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">📝</span>
+        <div class="skill-name">Reports &amp; Docs</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">📓</span>
+        <div class="skill-name">Google Colab</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-icon">🔤</span>
+        <div class="skill-name">NLP / TF-IDF</div>
+        <div class="skill-level">Exploring</div>
+        <div class="bar"><div class="bar-fill" style="width:35%"></div></div>
+      </div>
+    </div>
+
+    <div class="lang-header">Languages</div>
+    <div class="lang-grid">
+      <div class="lang-cell">
+        <div class="lang-name">Italian</div>
+        <div class="lang-level">Native</div>
+        <div class="bar" style="margin-top:8px;"><div class="bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-cell">
+        <div class="lang-name">German</div>
+        <div class="lang-level">C1 — Advanced</div>
+        <div class="bar" style="margin-top:8px;"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="lang-cell">
+        <div class="lang-name">English</div>
+        <div class="lang-level">B2 — Upper Intermediate</div>
+        <div class="bar" style="margin-top:8px;"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="projects">
+    <p class="section-label">02</p>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-list">
+
+      <div class="project-row">
+        <div class="proj-num">Project 01</div>
+        <div class="proj-body">
+          <div class="proj-title">EuroBridge — Trade Sales Dashboard</div>
+          <div class="proj-desc">Interactive dashboard for a fictional European trade company. Covers overall sales and profit, sales per category, best sellers, best and worst performing categories by country, and profit trends by year.</div>
+          <div class="proj-tags">
+            <span class="tag red">Tableau</span>
+            <span class="tag">Sales Analysis</span>
+            <span class="tag">Profitability</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://public.tableau.com/app/profile/katia.micello/viz/EuroBridge/Dashboard2" target="_blank" rel="noopener">Dashboard ↗</a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="proj-num">Project 02</div>
+        <div class="proj-body">
+          <div class="proj-title">Final Destination — Courier Analytics</div>
+          <div class="proj-desc">Performance dashboard for a fictional courier service. Tracks monthly and yearly profit trends, comparative profit analysis, delivery type breakdown, average price, and trends across categories and subcategories.</div>
+          <div class="proj-tags">
+            <span class="tag red">Tableau</span>
+            <span class="tag">Logistics</span>
+            <span class="tag">Trend Analysis</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://public.tableau.com/app/profile/katia.micello/viz/cuteone/Finaldestination" target="_blank" rel="noopener">Dashboard ↗</a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="proj-num">Project 03</div>
+        <div class="proj-body">
+          <div class="proj-title">Melanzana — Retail Shop Dashboard</div>
+          <div class="proj-desc">Sales overview for a fictional Italian retail shop. Visualises monthly sales patterns, store localisation data, and combined sales and profit performance over time.</div>
+          <div class="proj-tags">
+            <span class="tag red">Tableau</span>
+            <span class="tag">Retail</span>
+            <span class="tag">Sales Trends</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://public.tableau.com/app/profile/katia.micello/viz/Melanzana/Dashboard1" target="_blank" rel="noopener">Dashboard ↗</a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="proj-num">Project 04</div>
+        <div class="proj-body">
+          <div class="proj-title">PHARMA 0.2 — EMA Drug Authorisations</div>
+          <div class="proj-desc">Analysis of 1,754 drug authorisations from the European Medicines Agency. Covers feature engineering, binary/categorical correlation analysis, NLP with TF-IDF on medical text, and XGBoost modelling to predict authorisation outcomes. Dataset: 39 features.</div>
+          <div class="proj-tags">
+            <span class="tag red">Python</span>
+            <span class="tag">NLP</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">EMA Data</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://colab.research.google.com/drive/1WKLReIGgg7tiS0owOmqFnaPFE0xFJyY3?usp=sharing" target="_blank" rel="noopener">Notebook ↗</a>
+          <a class="proj-link blue" href="https://docs.google.com/document/d/1ct688VVG6_MbZRNxqT7YxJccNOLbkPghNratgl9ifnU/edit?usp=sharing" target="_blank" rel="noopener">Report ↗</a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="proj-num">Project 05</div>
+        <div class="proj-body">
+          <div class="proj-title">Heart — Cardiovascular Risk Prediction</div>
+          <div class="proj-desc">Classification model on 918 patient records to predict heart disease. Includes feature engineering, EDA across age, sex, cholesterol, and ECG data, and a Random Forest model achieving 89% accuracy and ROC AUC of 0.935.</div>
+          <div class="proj-tags">
+            <span class="tag red">Python</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Healthcare</span>
+            <span class="tag">ML</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://colab.research.google.com/drive/1ulMm-qeubDojPGqlqMI_j1ZwESIb035u?usp=sharing" target="_blank" rel="noopener">Notebook ↗</a>
+          <a class="proj-link blue" href="https://docs.google.com/document/d/1phDA0krnxdOnZ3JR2nMgSwWKfNLBThswiL578KF73_w/edit?usp=sharing" target="_blank" rel="noopener">Report ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="about">
+    <p class="section-label">03</p>
+    <h2 class="section-title">About</h2>
+    <div class="about-text">
+      <p>I'm a junior data analyst with less than a year of experience and a background in finance and animal medicine — two fields that, in very different ways, taught me to pay attention to detail and ask the right questions.</p>
+      <p>Data analytics is the world I've chosen to dive into. I'm at the beginning of a long journey and I find that exciting — there is so much to discover, so many tools to learn, so many patterns still waiting to be found in the noise.</p>
+      <p>When I'm not working on my skills or projects, you'll find me with my cats.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="contact">
+    <p class="section-label">04</p>
+    <h2 class="section-title">Get in touch</h2>
+    <div class="contact-grid">
+      <div class="contact-cell">
+        <div class="contact-label">Email</div>
+        <a href="mailto:katiamicello93@gmail.com" class="contact-val">katiamicello93@gmail.com</a>
+      </div>
+      <div class="contact-cell">
+        <div class="contact-label">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/katia-micello/" target="_blank" rel="noopener" class="contact-val">linkedin.com/in/katia-micello</a>
+      </div>
+      <div class="contact-cell"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Katia Micello · Data Analytics Portfolio · 2026</p>
+  <p>Built with HTML/CSS</p>
+</footer>
+
+</body>
+</html>
